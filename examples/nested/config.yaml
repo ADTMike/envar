@@ -1,0 +1,19 @@
+app:
+  name: myapp
+  version: 1.0.0
+
+database:
+  primary:
+    host: db-primary.local
+    port: 5432
+    name: app_db
+  replica:
+    host: db-replica.local
+    port: 5433
+    name: app_db
+
+cache:
+  redis:
+    host: redis.local
+    port: 6379
+    ttl: 5m
