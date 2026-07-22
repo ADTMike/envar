@@ -240,7 +240,9 @@ func toGoName(s string) string {
 		return r == '_' || r == '-' || r == '.'
 	})
 	for i, part := range parts {
-		parts[i] = strings.Title(strings.ToLower(part))
+		if len(part) > 0 {
+			parts[i] = strings.ToUpper(part[:1]) + strings.ToLower(part[1:])
+		}
 	}
 	return strings.Join(parts, "")
 }

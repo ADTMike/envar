@@ -45,7 +45,7 @@ func ForFile(filePath string) (Parser, error) {
 func Flatten(nested map[string]interface{}, prefix string) map[string]interface{} {
 	result := make(map[string]interface{})
 	for key, value := range nested {
-		fullKey := key
+		var fullKey string
 		if prefix != "" {
 			fullKey = prefix + "_" + strings.ToUpper(key)
 		} else {
